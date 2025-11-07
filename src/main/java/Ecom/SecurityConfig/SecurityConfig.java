@@ -70,7 +70,7 @@ public class SecurityConfig {
             auth
                     .requestMatchers(HttpMethod.POST, "/ecom/admin").permitAll()
                     .requestMatchers(HttpMethod.POST, "/ecom/customers").permitAll()
-                    .requestMatchers(HttpMethod.POST, "/ecom/customers/registraction").permitAll()
+                    .requestMatchers(HttpMethod.POST, "/ecom/customers/registration").permitAll()
                     .requestMatchers(HttpMethod.DELETE, "/ecom/orders/users/**").permitAll()
                     .requestMatchers(HttpMethod.POST, "/auth/**").permitAll()
                     .requestMatchers(HttpMethod.GET, "/ecom/product-reviews/**","/ecom/products/**").permitAll()
