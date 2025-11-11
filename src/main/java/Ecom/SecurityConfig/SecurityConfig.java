@@ -40,29 +40,29 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-//        http.sessionManagement(sessionManagement -> sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-//    	.cors(cors -> {
-//            cors.configurationSource(new CorsConfigurationSource() {
-//                @Override
-//                public CorsConfiguration getCorsConfiguration(HttpServletRequest request) {
-//
-//                    CorsConfiguration cfg = new CorsConfiguration();
-//
+        http.sessionManagement(sessionManagement -> sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+    	.cors(cors -> {
+            cors.configurationSource(new CorsConfigurationSource() {
+                @Override
+                public CorsConfiguration getCorsConfiguration(HttpServletRequest request) {
+
+                    CorsConfiguration cfg = new CorsConfiguration();
+
 //                    cfg.setAllowedOriginPatterns(Collections.singletonList("*"));
 //                    cfg.setAllowedOriginPatterns(Collections.singletonList("https://eccomers96.netlify.app/"));
 //                    cfg.setAllowedOriginPatterns(Collections.singletonList("http://localhost:3000"));
-//                    cfg.setAllowedMethods(Collections.singletonList("*"));
-//
-//                    cfg.setAllowCredentials(true);
-//                    cfg.setAllowedHeaders(Collections.singletonList("*"));
-//                    cfg.setExposedHeaders(Arrays.asList("Authorization"));
-//
-//                    return cfg;
-//
-//                }
-//            });
-//        })
-    	
+                    cfg.setAllowedOriginPatterns(Arrays.asList("*", "https://eccomers96.netlify.app/", "http://localhost:3000"));
+                    cfg.setAllowedMethods(Collections.singletonList("*"));
+
+                    cfg.setAllowCredentials(true);
+                    cfg.setAllowedHeaders(Collections.singletonList("*"));
+                    cfg.setExposedHeaders(Arrays.asList("Authorization"));
+
+                    return cfg;
+
+                }
+            });
+    	});
     	http.csrf(csrf -> csrf.disable())
     	.exceptionHandling(e -> e.authenticationEntryPoint(entryPoint)
         		.accessDeniedHandler(jwtAccessDeniedHandler))
@@ -89,7 +89,7 @@ public class SecurityConfig {
                             "/ecom/cart/**",
                             "/ecom/orders/**",
                             "/ecom/order-shipping/**"
-                    ).hasRole("USER")
+                    ).hasAnyRole("USER", "ADMIN")
                     .requestMatchers(
                             HttpMethod.PUT,
                             "/ecom/admin/**",

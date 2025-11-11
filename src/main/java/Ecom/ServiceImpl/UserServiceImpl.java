@@ -120,11 +120,14 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
 	@Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+
+		System.out.println(username + "------------------------");
+
         Ecom.Model.User u = userRepository.findByEmail(username.toLowerCase())
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
  
         return org.springframework.security.core.userdetails.User.builder()
-                .username(u.getFirstName())
+                .username(u.getEmail())
                 .password(u.getPassword())
                 .roles(u.getRole().name())
                 .build();
