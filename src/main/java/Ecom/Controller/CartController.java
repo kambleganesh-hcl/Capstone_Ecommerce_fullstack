@@ -32,13 +32,13 @@ public class CartController {
 
     }
 
-    @PutMapping("/increase-productQty/{cartId}/{productId}")
+    @PutMapping("/increase-productQty/{userId}/{productId}")
     public ResponseEntity<Cart> increaseProductQuantity(
-            @PathVariable Integer cartId,
+            @PathVariable Integer userId,
             @PathVariable Integer productId
 
     ) {
-        Cart cart = cartService.increaseProductQuantity(cartId, productId);
+        Cart cart = cartService.increaseProductQuantity(userId, productId);
         return ResponseEntity.ok(cart);
     }
 

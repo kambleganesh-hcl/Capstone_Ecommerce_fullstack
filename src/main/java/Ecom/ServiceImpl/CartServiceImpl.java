@@ -97,6 +97,7 @@ public class CartServiceImpl implements CartService {
 
 	@Override
 	public Cart increaseProductQuantity(Integer userId, Integer productId) throws CartException {
+
 		User existingUser = userRepository.findById(userId)
 				.orElseThrow(() -> new UserException("User Not Found in Database"));
 
