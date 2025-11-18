@@ -128,6 +128,8 @@ public class LoginController {
         response.put("token", token);
         response.put("username", username);
         response.put("roles", userDetails.getAuthorities()
+
+
                 .stream()
                 .map(a -> a.getAuthority())
                 .collect(Collectors.toList()));
